@@ -83,10 +83,10 @@ export interface UpdateProductParams {
   id: string;
   /** Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it. */
   target_price?: number | null | undefined;
-  /** Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business. Default: `1440`. */
+  /** Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business. */
   interval_minutes?: number | undefined;
-  /** Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert) */
+  /** Email when the price drops or the product is back on the market (on the free plan, for the first 5 products with an alert) */
   alert_on_drop?: boolean | undefined;
-  /** Stop checking (and charging) for now; false resumes */
+  /** Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team) */
   paused?: boolean | undefined;
 }
